@@ -207,6 +207,63 @@
       text-decoration: none;
     }
     .text-link:hover { color: var(--accent); }
+    .listening-card {
+      max-width: 470px;
+      margin-top: 23px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--surface);
+    }
+    .track-top { display: grid; grid-template-columns: 54px minmax(0, 1fr) 38px; align-items: center; gap: 12px; }
+    .track-cover { display: block; width: 54px; height: 54px; border-radius: 3px; object-fit: cover; }
+    .track-kicker { display: block; margin-bottom: 2px; color: var(--muted); font-family: var(--mono); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
+    .track-title { display: block; color: var(--ink); font-size: 13px; font-weight: 650; line-height: 1.35; }
+    .track-artist { display: block; color: var(--muted); font-size: 11px; line-height: 1.4; }
+    .play-toggle {
+      display: grid;
+      width: 38px;
+      aspect-ratio: 1;
+      place-items: center;
+      border: 1px solid var(--accent);
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--page);
+      cursor: pointer;
+      transition: transform 140ms ease, background-color 140ms ease;
+    }
+    .play-toggle:hover { transform: scale(1.05); background: var(--accent-strong); }
+    .play-toggle svg { width: 15px; height: 15px; }
+    .play-toggle .pause-icon, .play-toggle[data-playing="true"] .play-icon { display: none; }
+    .play-toggle[data-playing="true"] .pause-icon { display: block; }
+    .track-progress { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; margin-top: 11px; }
+    .track-seek {
+      width: 100%;
+      height: 14px;
+      margin: 0;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    .track-seek::-webkit-slider-runnable-track {
+      height: 3px;
+      border-radius: 2px;
+      background: linear-gradient(to right, var(--accent) var(--progress, 0%), var(--line) var(--progress, 0%));
+    }
+    .track-seek::-moz-range-track { height: 3px; border-radius: 2px; background: var(--line); }
+    .track-seek::-moz-range-progress { height: 3px; border-radius: 2px; background: var(--accent); }
+    .track-seek::-webkit-slider-thumb {
+      width: 9px;
+      height: 9px;
+      margin-top: -3px;
+      appearance: none;
+      border: 0;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .track-seek::-moz-range-thumb { width: 9px; height: 9px; border: 0; border-radius: 50%; background: var(--accent); }
+    .track-seek:disabled { cursor: wait; opacity: .6; }
+    .track-time { display: flex; min-width: 68px; justify-content: space-between; gap: 7px; color: var(--muted); font-family: var(--mono); font-size: 9px; font-variant-numeric: tabular-nums; }
     .hero-socials { display: flex; flex-wrap: wrap; gap: 8px 19px; margin-top: 20px; }
     .hero-socials a {
       color: var(--muted);
@@ -487,6 +544,26 @@
           </a>
           <a class="text-link" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
         </div>
+        <div class="listening-card" aria-label="Currently listening: Aerodynamic by Daft Punk">
+          <div class="track-top">
+            <img class="track-cover" src="assets/images/aerodynamic-cover.jpeg" alt="Aerodynamic cover artwork by Daft Punk" width="54" height="54">
+            <div>
+              <span class="track-kicker">Currently listening</span>
+              <span class="track-title">Aerodynamic</span>
+              <span class="track-artist">Daft Punk</span>
+            </div>
+            <button class="play-toggle" id="play-toggle" type="button" aria-label="Play Aerodynamic" aria-pressed="false" title="Play Aerodynamic">
+              <svg class="play-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6 3.8c0-.7.8-1.1 1.4-.7l8 5.2a.9.9 0 0 1 0 1.5l-8 5.2c-.6.4-1.4 0-1.4-.7V3.8Z"/></svg>
+              <svg class="pause-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.2 4.2c0-.7.5-1.2 1.2-1.2h1.2c.7 0 1.2.5 1.2 1.2v11.6c0 .7-.5 1.2-1.2 1.2H6.4c-.7 0-1.2-.5-1.2-1.2V4.2Zm6 0c0-.7.5-1.2 1.2-1.2h1.2c.7 0 1.2.5 1.2 1.2v11.6c0 .7-.5 1.2-1.2 1.2h-1.2c-.7 0-1.2-.5-1.2-1.2V4.2Z"/></svg>
+            </button>
+          </div>
+          <div class="track-progress">
+            <input class="track-seek" id="track-seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Track position" disabled>
+            <div class="track-time" aria-hidden="true"><span id="track-current-time">0:00</span><span id="track-duration">--:--</span></div>
+          </div>
+          <span class="sr-only" id="track-status" role="status" aria-live="polite">Audio ready. Press play to listen.</span>
+          <audio id="track-audio" preload="metadata" src="assets/audio/aerodynamic.mp3"></audio>
+        </div>
         <div class="hero-socials" aria-label="Contact and profile links">
           <a href="mailto:bhavihalshivu@gmail.com">Email</a>
           <a href="tel:+916361836808">Phone</a>
@@ -615,6 +692,12 @@
       const themeColor = document.querySelector('meta[name="theme-color"]');
       const dialog = document.querySelector('#project-dialog');
       const closeButton = dialog.querySelector('.dialog-close');
+      const audio = document.querySelector('#track-audio');
+      const playButton = document.querySelector('#play-toggle');
+      const seek = document.querySelector('#track-seek');
+      const currentTimeLabel = document.querySelector('#track-current-time');
+      const durationLabel = document.querySelector('#track-duration');
+      const trackStatus = document.querySelector('#track-status');
 
       const projects = {
         leadflow: {
@@ -672,6 +755,59 @@
       setTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
       themeButton.addEventListener('click', () => {
         setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+      });
+
+      const formatTime = (seconds) => {
+        if (!Number.isFinite(seconds)) return '--:--';
+        const minutes = Math.floor(seconds / 60);
+        const remainingSeconds = Math.floor(seconds % 60).toString().padStart(2, '0');
+        return `${minutes}:${remainingSeconds}`;
+      };
+      const updateProgress = () => {
+        if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+        seek.value = String(audio.currentTime);
+        const percent = (audio.currentTime / audio.duration) * 100;
+        seek.style.setProperty('--progress', `${percent}%`);
+        currentTimeLabel.textContent = formatTime(audio.currentTime);
+      };
+      const updatePlaybackState = (isPlaying) => {
+        playButton.dataset.playing = String(isPlaying);
+        playButton.setAttribute('aria-pressed', String(isPlaying));
+        playButton.setAttribute('aria-label', `${isPlaying ? 'Pause' : 'Play'} Aerodynamic`);
+        playButton.title = `${isPlaying ? 'Pause' : 'Play'} Aerodynamic`;
+        trackStatus.textContent = isPlaying ? 'Playing Aerodynamic by Daft Punk.' : 'Playback paused.';
+      };
+      audio.addEventListener('loadedmetadata', () => {
+        seek.max = String(audio.duration);
+        seek.disabled = false;
+        durationLabel.textContent = formatTime(audio.duration);
+        updateProgress();
+      });
+      audio.addEventListener('timeupdate', updateProgress);
+      audio.addEventListener('play', () => updatePlaybackState(true));
+      audio.addEventListener('pause', () => updatePlaybackState(false));
+      audio.addEventListener('ended', () => {
+        audio.currentTime = 0;
+        updateProgress();
+      });
+      audio.addEventListener('error', () => {
+        trackStatus.textContent = 'Audio could not be loaded.';
+        playButton.disabled = true;
+      });
+      playButton.addEventListener('click', async () => {
+        if (audio.paused) {
+          try {
+            await audio.play();
+          } catch {
+            trackStatus.textContent = 'Audio could not be played in this browser.';
+          }
+        } else {
+          audio.pause();
+        }
+      });
+      seek.addEventListener('input', () => {
+        audio.currentTime = Number(seek.value);
+        updateProgress();
       });
 
       const fillDialog = (project) => {
