@@ -1,0 +1,10 @@
+# Assignment source documents contain private recruitment and resume information.
+avefold_project_details.docx
+ShivangoudaPB.pdf
+
+# Local tooling output
+.vercel/
+node_modules/
+dist/
+.DS_Store
+Thumbs.db
