@@ -413,6 +413,7 @@
       .hero { grid-template-columns: minmax(0, 1fr) minmax(280px, .85fr); gap: 44px; }
       .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .project-card:last-child { grid-column: span 2; min-height: 235px; }
+      .contact-section { grid-template-columns: 1fr; gap: 24px; }
     }
     @media (max-width: 640px) {
       .shell { width: min(100% - 36px, 480px); }
@@ -434,8 +435,11 @@
       .projects { padding-bottom: 70px; }
       .project-grid { grid-template-columns: 1fr; gap: 10px; }
       .project-card, .project-card:last-child { grid-column: auto; min-height: 246px; }
-      .contact-section { grid-template-columns: 1fr; gap: 24px; padding-block: 42px 48px; }
+      .contact-section { padding-block: 42px 48px; }
       .site-footer { align-items: start; flex-direction: column; justify-content: center; gap: 5px; padding-block: 20px; }
+    }
+    @media (max-width: 480px) {
+      .contact-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 390px) {
       .shell { width: calc(100% - 30px); }
